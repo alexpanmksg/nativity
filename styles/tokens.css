@@ -1,0 +1,48 @@
+/*
+ * Design tokens. art/build.mjs also reads the colour tokens below to give the
+ * standalone SVGs in scenes-svg/ a preview palette, so keep the
+ * `--name: #hex;` format (one per line) for colours.
+ */
+:root {
+  /* Palette from PLAN.md */
+  --night-deep: #141a3a;
+  --night: #23305e;
+  --dusk: #3b4a82;
+  --earth: #5a4636;
+  --sand: #c9a46a;
+  --gold: #f2c14e;
+  --cream: #f6ecd9;
+
+  /* Added in phase 1 (see NOTES.md) */
+  --hill: #1a2148;
+  --ink: #0c1029;
+  --wool: #d8ccb4;
+  --cloud: #2b3870;
+
+  /* Type */
+  --font-serif: "Cormorant Garamond", "EB Garamond", Georgia, serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Spacing */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+
+  /* Paper shadow between layers */
+  --paper-shadow: drop-shadow(0 0.35vmin 0.7vmin rgb(4 6 20 / 0.55));
+}
+
+/* Fill and stroke utilities used by the scene SVGs (class="f-gold" etc.) */
+.f-night-deep { fill: var(--night-deep); }
+.f-night { fill: var(--night); }
+.f-dusk { fill: var(--dusk); }
+.f-earth { fill: var(--earth); }
+.f-sand { fill: var(--sand); }
+.f-gold { fill: var(--gold); }
+.f-cream { fill: var(--cream); }
+.f-hill { fill: var(--hill); }
+.f-ink { fill: var(--ink); }
+.f-wool { fill: var(--wool); }
+.f-cloud { fill: var(--cloud); }
+.s-ink { stroke: var(--ink); fill: none; }

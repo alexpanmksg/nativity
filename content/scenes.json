@@ -1,0 +1,48 @@
+{
+  "translation": "WEB",
+  "translationName": "World English Bible (public domain)",
+  "scenes": [
+    {
+      "id": "01-annunciation",
+      "title": "The Annunciation",
+      "narration": "“Don’t be afraid, Mary, for you have found favor with God.”",
+      "reference": "Luke 1:30"
+    },
+    {
+      "id": "02-journey",
+      "title": "The journey",
+      "narration": "Joseph also went up from Galilee… to David’s city, which is called Bethlehem.",
+      "reference": "Luke 2:4"
+    },
+    {
+      "id": "03-inn",
+      "title": "No room at the inn",
+      "narration": "…there was no room for them in the inn.",
+      "reference": "Luke 2:7"
+    },
+    {
+      "id": "04-birth",
+      "title": "The birth",
+      "narration": "She wrapped him in bands of cloth, and laid him in a feeding trough.",
+      "reference": "Luke 2:7"
+    },
+    {
+      "id": "05-shepherds",
+      "title": "The shepherds",
+      "narration": "“I bring you good news of great joy which will be to all the people.”",
+      "reference": "Luke 2:10"
+    },
+    {
+      "id": "06-magi",
+      "title": "The star and the Magi",
+      "narration": "When they saw the star, they rejoiced exceedingly with great joy.",
+      "reference": "Matthew 2:10"
+    },
+    {
+      "id": "07-closing",
+      "title": "Closing",
+      "narration": "“Glory to God in the highest, on earth peace, good will toward men.”",
+      "reference": "Luke 2:14"
+    }
+  ]
+}

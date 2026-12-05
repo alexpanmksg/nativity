@@ -1,0 +1,77 @@
+/*
+ * Ambient loops. Two kinds:
+ *  - Whole-layer loops (.amb-*) go on a layer's .layer__amb wrapper, set from
+ *    the SVG group's data-amb attribute. They animate transform/opacity of an
+ *    HTML element, so they run on the compositor and cost almost nothing.
+ *  - Piece loops (.sway, .graze, .spin, ...) go on groups inside the SVG. They
+ *    repaint that one layer each frame, so use them sparingly; steps() timing
+ *    cuts the repaints and gives a stop-motion feel.
+ * Piece pivots come from inline transform-origin + transform-box: fill-box
+ * written by the art generator.
+ */
+
+/* Paused while the scene is off screen (lib/ambient.js toggles .is-active). */
+.scene:not(.is-active) .layer__amb,
+.scene:not(.is-active) .layer__art * {
+  animation-play-state: paused !important;
+}
+
+/* ---------- Whole-layer loops ---------- */
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.amb-twinkle-a { animation: twinkle 3.6s ease-in-out infinite; }
+.amb-twinkle-b { animation: twinkle 4.8s ease-in-out -1.6s infinite; }
+.amb-twinkle-c { animation: twinkle 2.9s ease-in-out -0.8s infinite; }
+
+@keyframes drift {
+  from { transform: translateX(-2%); }
+  to { transform: translateX(2%); }
+}
+
+.amb-drift { animation: drift 26s ease-in-out infinite alternate; }
+
+@keyframes hover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-0.7vmin); }
+}
+
+.amb-hover { animation: hover 4.2s ease-in-out infinite; }
+.amb-hover-slow { animation: hover 6.5s ease-in-out -2s infinite; }
+
+/* ---------- Piece loops (inside SVG) ---------- */
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.sway {
+  animation: sway 3.4s steps(4, jump-none) infinite;
+}
+
+@keyframes graze {
+  0%, 55%, 100% { transform: rotate(0deg); }
+  70%, 85% { transform: rotate(14deg); }
+}
+
+.graze {
+  animation: graze 7s steps(3, jump-none) infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spin {
+  animation: spin 120s linear infinite;
+}
+
+/* ---------- Reduced motion: no ambient loops at all ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .layer__amb,
+  .layer__art * {
+    animation: none !important;
+  }
+}

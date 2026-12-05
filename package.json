@@ -1,0 +1,21 @@
+{
+  "name": "nativity-parallax",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:phone": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "art": "node art/build.mjs",
+    "art:watch": "node --watch art/build.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "gsap": "^3.15.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.1"
+  }
+}
