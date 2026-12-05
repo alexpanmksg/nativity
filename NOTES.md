@@ -41,7 +41,7 @@ Alex asked to use the NKJV instead of WEB. NKJV is copyrighted (Thomas Nelson), 
 **Cast.** Mary got her own lighter blue (`--veil` #6a7fc4) after her dusk-coloured veil vanished against dusk hills. She now reads as the same person in scenes 1–4. Joseph is the shepherd figure with a beard. `--wood` #3a2c22 was added for timber.
 
 **Per-scene choices**
-- *1 Annunciation*: we look in through Mary's arched window (the plan's front "window frame"). On desktop the frame becomes a paper-theatre proscenium. Gabriel fades in when the scene is 30% up the screen; Mary lifts her head from her scroll, turns and raises a hand; the sun sinks and stars appear.
+- *1 Annunciation*: we look in through Mary's arched window (the plan's front "window frame"). On desktop the frame becomes a paper-theatre proscenium. Gabriel fades in when the scene is 30% up the screen; Mary lifts her head, turns and raises a hand (the scroll she held was removed on Alex's request); the sun sinks and stars appear.
 - *2 Journey*: the camera pans (horizontal parallax) while the travellers cross. A shooting star is the triggered moment. Legs and riders bob only while the visitor scrolls (`html.is-scrolling`), so nobody walks on the spot.
 - *3 Inn*: the door slides shut rather than swinging (no stretching). The couple "turn" with an instant paper flip, then walk toward the glowing stable. The innkeeper shaking his head is the triggered moment.
 - *4 Birth*: the star rises into the stable window; Mary, Joseph and the donkey bow their heads; warm light swells from the manger when the scene arrives.

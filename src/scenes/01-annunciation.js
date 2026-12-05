@@ -1,7 +1,7 @@
 /**
  * Scene 1 — The Annunciation.
  *  - scroll-driven: the sun sinks and the first stars come out; Mary lifts
- *    her head from the scroll and turns to Gabriel, raising a hand
+ *    her head and turns to Gabriel, raising a hand
  *  - triggered: Gabriel fades in with a soft glow
  *  - ambient: lamp flame and light flicker, Gabriel hovers, stars twinkle
  */

@@ -1,6 +1,6 @@
 /**
  * Scene 1 — The Annunciation. We look in through Mary's window at dusk: she
- * sits on a stool with a scroll; through the window behind her the sun sets
+ * sits on a stool; through the window behind her the sun sets
  * over the rooftops of Nazareth. Gabriel appears in a soft light.
  */
 import { angel, mary } from '../lib/figures.mjs';
@@ -12,7 +12,7 @@ import {
 export const id = '01-annunciation';
 export const viewBox = [0, 0, 600, 1300];
 export const title =
-  'At dusk in Nazareth, Mary sits in her small room with a scroll, lit by an oil lamp. ' +
+  'At dusk in Nazareth, Mary sits in her small room, lit by an oil lamp. ' +
   'Through the window the sun sets over the rooftops, and the angel Gabriel appears in a soft light.';
 
 const FLOOR = 905;
@@ -77,7 +77,6 @@ export function build() {
     layer('mary', { depth: 0.55 },
       place(160, FLOOR, {}, path(cutD([[-30, -62], [30, -62], [30, -54], [22, -54], [24, 0], [16, 0], [14, -54], [-14, -54], [-16, 0], [-24, 0], [-22, -54], [-30, -54]], { step: 8, jitter: 0.4 }), 'f-wood')),
       place(156, FLOOR - 64, { s: 1.08 }, mary('mary', { pose: 'seated' })),
-      place(196, FLOOR - 92, { rot: -24 }, path(cutD(rect(-16, -5, 16, 5), { step: 6, jitter: 0.3 }), 'f-cream')),
       place(lx, FLOOR, {}, [
         path(cutD([[-34, -150], [34, -150], [34, -142], [24, -142], [26, 0], [18, 0], [16, -142], [-16, -142], [-18, 0], [-26, 0], [-24, -142], [-34, -142]], { step: 8, jitter: 0.4 }), 'f-wood'),
       ]),
