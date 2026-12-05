@@ -41,6 +41,7 @@ async function boot(section) {
 
 const sections = [...document.querySelectorAll('.scene[data-scene]')];
 sections.forEach(fillNarration);
+document.querySelectorAll('[data-scripture-notice]').forEach((el) => (el.textContent = content.copyright));
 
 // Scenes load when they come within two screens of the viewport. Layout does
 // not depend on loading (stages are sticky, not pinned), so order is free.

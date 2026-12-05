@@ -148,6 +148,14 @@ body {
   will-change: opacity;
 }
 
+.scene__flash--warm {
+  background: radial-gradient(circle at 50% 68%, var(--gold), rgb(242 193 78 / 0) 65%);
+}
+
+.scene__flash--high {
+  background: radial-gradient(circle at 50% 14%, var(--cream), rgb(246 236 217 / 0) 60%);
+}
+
 /* ---------- Narration band ---------- */
 .narration {
   position: absolute;

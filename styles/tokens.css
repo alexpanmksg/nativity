@@ -18,6 +18,8 @@
   --ink: #0c1029;
   --wool: #d8ccb4;
   --cloud: #2b3870;
+  --wood: #3a2c22;
+  --veil: #6a7fc4;
 
   /* Type */
   --font-serif: "Cormorant Garamond", "EB Garamond", Georgia, serif;
@@ -45,4 +47,6 @@
 .f-ink { fill: var(--ink); }
 .f-wool { fill: var(--wool); }
 .f-cloud { fill: var(--cloud); }
+.f-wood { fill: var(--wood); }
+.f-veil { fill: var(--veil); }
 .s-ink { stroke: var(--ink); fill: none; }

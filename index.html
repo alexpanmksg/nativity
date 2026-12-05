@@ -5,9 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#141a3a" />
     <meta name="description" content="The story of the first Christmas, told in seven paper-cut scenes." />
+    <meta property="og:title" content="The Nativity" />
+    <meta property="og:description" content="The story of the first Christmas, told in seven paper-cut scenes." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>The Nativity</title>
   </head>
   <body>
+    <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Play ambient sound">
+      <svg class="sound-toggle__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path class="sound-toggle__speaker" d="M4 9h4l5-4v14l-5-4H4z" />
+        <path class="sound-toggle__waves" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" />
+        <path class="sound-toggle__mute" d="M16 9l5 6M21 9l-5 6" />
+      </svg>
+    </button>
+
     <main>
       <header class="intro">
         <h1 class="intro__title">The Nativity</h1>
@@ -20,28 +31,79 @@
 
       <!--
         One <section class="scene"> per scene. data-scene matches the module in
-        src/scenes/ and the id in content/scenes.json. data-eager loads the
-        scene immediately; the rest load as they approach the viewport.
-        Phase 1: only scene 5 exists.
+        src/scenes/ and the id in content/scenes.json. --scene-length is the
+        section height: the stage stays on screen for that minus one screen.
+        data-eager loads the scene immediately; the rest load as they approach.
       -->
-      <section class="scene" id="shepherds" data-scene="05-shepherds" data-eager style="--scene-length: 340svh">
+      <section class="scene" id="annunciation" data-scene="01-annunciation" data-eager style="--scene-length: 320svh">
         <div class="scene__stage">
           <div class="scene__layers"></div>
           <div class="scene__flash" aria-hidden="true"></div>
-          <p class="narration">
-            <span class="narration__text"></span>
-            <cite class="narration__ref"></cite>
-          </p>
+          <p class="narration"><span class="narration__text"></span><cite class="narration__ref"></cite></p>
+        </div>
+      </section>
+
+      <section class="scene" id="journey" data-scene="02-journey" style="--scene-length: 380svh">
+        <div class="scene__stage">
+          <div class="scene__layers"></div>
+          <p class="narration"><span class="narration__text"></span><cite class="narration__ref"></cite></p>
+        </div>
+      </section>
+
+      <section class="scene" id="inn" data-scene="03-inn" style="--scene-length: 360svh">
+        <div class="scene__stage">
+          <div class="scene__layers"></div>
+          <p class="narration"><span class="narration__text"></span><cite class="narration__ref"></cite></p>
+        </div>
+      </section>
+
+      <section class="scene" id="birth" data-scene="04-birth" style="--scene-length: 340svh">
+        <div class="scene__stage">
+          <div class="scene__layers"></div>
+          <div class="scene__flash scene__flash--warm" aria-hidden="true"></div>
+          <p class="narration"><span class="narration__text"></span><cite class="narration__ref"></cite></p>
+        </div>
+      </section>
+
+      <section class="scene" id="shepherds" data-scene="05-shepherds" style="--scene-length: 340svh">
+        <div class="scene__stage">
+          <div class="scene__layers"></div>
+          <div class="scene__flash" aria-hidden="true"></div>
+          <p class="narration"><span class="narration__text"></span><cite class="narration__ref"></cite></p>
+        </div>
+      </section>
+
+      <section class="scene" id="magi" data-scene="06-magi" style="--scene-length: 360svh">
+        <div class="scene__stage">
+          <div class="scene__layers"></div>
+          <div class="scene__flash scene__flash--high" aria-hidden="true"></div>
+          <p class="narration"><span class="narration__text"></span><cite class="narration__ref"></cite></p>
+        </div>
+      </section>
+
+      <section class="scene scene--closing" id="closing" data-scene="07-closing" style="--scene-length: 260svh">
+        <div class="scene__stage">
+          <div class="scene__layers"></div>
+          <div class="greeting" aria-live="polite">
+            <p class="greeting__title">Merry Christmas</p>
+            <p class="greeting__sub">May His peace fill your home</p>
+          </div>
+          <button class="candle-button" type="button" aria-label="Light the candle">
+            <span class="candle-button__hint">Tap to light the candle</span>
+          </button>
+          <p class="narration"><span class="narration__text"></span><cite class="narration__ref"></cite></p>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>
+      <p class="site-footer__made">
         Made by <a href="https://www.linkedin.com/in/alexpanmk/" rel="noopener">Alex Pan</a>
       </p>
       <p class="site-footer__credits">
-        Scripture: World English Bible (public domain). Type: Cormorant Garamond (SIL Open Font License).
+        <span data-scripture-notice></span><br />
+        Type: Cormorant Garamond by Christian Thalmann (SIL Open Font License).<br />
+        Sound: synthesized live in your browser; no recordings are used.
       </p>
     </footer>
 

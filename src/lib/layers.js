@@ -90,6 +90,7 @@ export function mountLayers(container, svgText) {
 
   let scale = 1;
   let origin = [0, 0];
+  const resizeListeners = new Set();
 
   const fit = () => {
     const W = container.clientWidth;
@@ -102,6 +103,7 @@ export function mountLayers(container, svgText) {
     origin = [vx + vw / 2 - w / 2, vy + vh - Hs / scale];
     const viewBox = `${origin[0]} ${origin[1]} ${w} ${h}`;
     for (const art of arts) art.setAttribute('viewBox', viewBox);
+    for (const fn of resizeListeners) fn();
   };
 
   fit();
@@ -117,7 +119,16 @@ export function mountLayers(container, svgText) {
     parts: (prefix) => [...container.querySelectorAll(`[data-id^="${prefix}"]`)],
     /** Convert an SVG point to stage pixels (for CSS transform-origins etc.). */
     toStage: (x, y) => [(x - origin[0]) * scale, (y - origin[1]) * scale],
+    /** SVG units -> stage pixels. */
+    scale: () => scale,
+    /** Run fn now and after every refit (e.g. to position HTML over the art). */
+    onResize(fn) {
+      resizeListeners.add(fn);
+      fn();
+      return () => resizeListeners.delete(fn);
+    },
     destroy() {
+      resizeListeners.clear();
       ro.disconnect();
       container.replaceChildren();
       container.removeAttribute('role');

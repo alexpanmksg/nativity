@@ -15,7 +15,7 @@ This document is the brief for Claude Code. Read it in full before writing code,
 
 ## Story and scenes
 
-The story runs as 7 full-screen scenes, each pinned while its layers move, then handing off to the next. Narration uses the **World English Bible (WEB)**, which is public domain. Keep it to one or two short lines per scene, stored in `content/scenes.json`, and check the exact wording against the WEB text before launch.
+The story runs as 7 full-screen scenes, each pinned while its layers move, then handing off to the next. Narration uses the **New King James Version (NKJV)** (changed from WEB on Dec 5 at Alex's request; the table below still shows the original WEB drafts). Keep it to one or two short lines per scene, stored in `content/scenes.json`, and check the exact wording against the NKJV text before launch. NKJV is copyrighted: the footer must carry Thomas Nelson's notice.
 
 | # | Scene | Narration (WEB) | Layers, back to front | Key motion |
 | --- | --- | --- | --- | --- |
@@ -180,7 +180,7 @@ Save this plan as `PLAN.md` in the project root and add a short `CLAUDE.md` that
 
 **Content rules**
 
-- Scripture text only from the World English Bible (public domain). Check the wording against the WEB text.
+- Scripture text only from the New King James Version, with the publisher's copyright notice in the footer. Check the wording against the NKJV text.
 - Audio only from public-domain or Creative Commons (CC0 / CC BY) sources, with credits listed in the footer. No copyrighted carol recordings.
 - No photos of real people.
 

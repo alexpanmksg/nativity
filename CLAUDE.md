@@ -38,4 +38,4 @@ There is no test suite or linter; verify in the browser at phone (375×812) and 
 
 - Animate only `transform` and `opacity`. No live filters on moving elements. Loops inside an SVG repaint that layer, so keep them few, and prefer `steps()` timing.
 - GSAP-animated pieces get `transformOrigin: pivot(el)` (from `data-pivot`). CSS-looped pieces get their inline origin from `piece(..., { loop })`. Don't animate the same element from both: nest groups instead.
-- Narration lives only in `content/scenes.json` (World English Bible text only). Audio must be CC0/CC BY or public domain, and credited in the footer.
+- Narration lives only in `content/scenes.json` and is NKJV text only (verified against Bible Gateway on Dec 5); the NKJV copyright notice in that file is rendered into the footer and must stay. Audio must be CC0/CC BY, public domain or synthesized, and credited in the footer.
