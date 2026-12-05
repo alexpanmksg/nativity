@@ -11,6 +11,8 @@
  * motion/reduced may return a cleanup function (e.g. to remove listeners).
  *
  * `s` gives: section, stage, layer(id), part(id), parts(prefix), toStage(x, y),
+ * toLayer(layerEl, x, y) (for transform-origins on a whole layer, which may
+ * reach past the stage),
  * px(units), onResize(fn), tl (scrubbed, duration 1, motion only), and
  * helpers turn() and once(). Use function values (y: () => px(40)) with px so
  * tweens follow resizes (ScrollTrigger refreshes invalidate them).
@@ -19,7 +21,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { mountLayers, pivot } from './layers.js';
-import { addParallax } from './parallax.js';
+import { addParallax, parallaxBleed } from './parallax.js';
 
 /** Tween vars rotating a puppet piece around its joint. */
 export const turn = (el, rotation, extra = {}) => ({ rotation, transformOrigin: pivot(el), ...extra });
@@ -47,7 +49,8 @@ export function defineScene(svg, { parallax, motion, reduced: reducedSetup } = {
 
   function init(section, { reduced = false } = {}) {
     const stage = section.querySelector('.scene__stage');
-    art = mountLayers(section.querySelector('.scene__layers'), svg);
+    // Reduced motion: nothing moves, so no layer needs to reach past the stage.
+    art = mountLayers(section.querySelector('.scene__layers'), svg, reduced ? {} : { bleed: parallaxBleed(parallax) });
     const narration = section.querySelector('.narration');
     const s = {
       section,
@@ -58,6 +61,7 @@ export function defineScene(svg, { parallax, motion, reduced: reducedSetup } = {
       part: art.part,
       parts: art.parts,
       toStage: art.toStage,
+      toLayer: art.toLayer,
       onResize: art.onResize,
       /** SVG units -> stage pixels, for tweening whole .layer elements. */
       px: (units) => units * art.scale(),

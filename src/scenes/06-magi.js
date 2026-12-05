@@ -14,7 +14,7 @@ const STAR = [300, 210]; // as in art/scenes/06-magi.mjs
 export const { init, destroy } = defineScene(svg, {
   parallax: { range: 3, rangeX: 4 },
 
-  motion({ tl, layer, part, once, px, stage, toStage }) {
+  motion({ tl, layer, part, once, px, stage, toLayer }) {
     const star = [layer('star'), layer('star-glow')];
     tl.fromTo(star, { y: () => px(420) }, { y: 0, duration: 0.55, ease: 'power1.out' }, 0)
       .fromTo(layer('star-glow'), { autoAlpha: 0.15 }, { autoAlpha: 1, duration: 0.5 }, 0.05)
@@ -27,7 +27,7 @@ export const { init, destroy } = defineScene(svg, {
         // Flare the light layer (the star itself is owned by the scrub).
         .fromTo(layer('star-glow'), {
           scale: 1,
-          transformOrigin: () => toStage(...STAR).map((v) => `${v}px`).join(' '),
+          transformOrigin: () => toLayer(layer('star-glow'), ...STAR).map((v) => `${v}px`).join(' '),
         }, { scale: 1.3, duration: 0.4, ease: 'power2.out', yoyo: true, repeat: 1 }, 0)
         .fromTo(flash, { opacity: 0 }, { opacity: 0.4, duration: 0.3, ease: 'power2.out' }, 0)
         .to(flash, { opacity: 0, duration: 1.4 }, 0.3),

@@ -18,6 +18,13 @@
  * any extra width (landscape/desktop) or height (tall phones, URL bar hidden)
  * shows the art drawn outside the core, so scenes must extend their sky and
  * ground well past the viewBox.
+ *
+ * Bleed: a layer that moves (parallax, drifting loop) would slide its own
+ * edge into view, so `bleed({ depth, amb })` returns how far past the stage
+ * that layer's box reaches, as fractions [x, y] of the stage width/height on
+ * each side. The art in the bleed is drawn from the same scene, so the visitor
+ * just sees more of the picture. Stage coordinates (toStage) are unaffected;
+ * use toLayer() for transform-origins on a whole .layer.
  */
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -33,7 +40,7 @@ function smallViewportHeight() {
   return svhProbe.getBoundingClientRect().height || window.innerHeight;
 }
 
-export function mountLayers(container, svgText) {
+export function mountLayers(container, svgText, { bleed = () => [0, 0] } = {}) {
   const src = new DOMParser().parseFromString(svgText, 'image/svg+xml').documentElement;
   const [vx, vy, vw, vh] = src.getAttribute('viewBox').trim().split(/[\s,]+/).map(Number);
 
@@ -55,6 +62,7 @@ export function mountLayers(container, svgText) {
 
   const arts = [];
   const layers = new Map();
+  const bleeds = new Map();
 
   for (const g of src.querySelectorAll(':scope > g[data-depth]')) {
     const layer = document.createElement('div');
@@ -80,11 +88,15 @@ export function mountLayers(container, svgText) {
       el.removeAttribute('id');
     }
 
+    const [bx, by] = bleed({ depth: parseFloat(g.dataset.depth) || 0, amb: g.dataset.amb });
+    if (bx || by) layer.style.inset = `${-by * 100}% ${-bx * 100}%`;
+    bleeds.set(layer, [bx, by]);
+
     art.appendChild(node);
     amb.appendChild(art);
     layer.appendChild(amb);
     container.appendChild(layer);
-    arts.push(art);
+    arts.push([art, bx, by]);
     layers.set(g.id, layer);
   }
 
@@ -101,8 +113,10 @@ export function mountLayers(container, svgText) {
     const w = W / scale;
     const h = H / scale;
     origin = [vx + vw / 2 - w / 2, vy + vh - Hs / scale];
-    const viewBox = `${origin[0]} ${origin[1]} ${w} ${h}`;
-    for (const art of arts) art.setAttribute('viewBox', viewBox);
+    for (const [art, bx, by] of arts) {
+      const viewBox = [origin[0] - bx * w, origin[1] - by * h, w * (1 + 2 * bx), h * (1 + 2 * by)];
+      art.setAttribute('viewBox', viewBox.join(' '));
+    }
     for (const fn of resizeListeners) fn();
   };
 
@@ -119,6 +133,11 @@ export function mountLayers(container, svgText) {
     parts: (prefix) => [...container.querySelectorAll(`[data-id^="${prefix}"]`)],
     /** Convert an SVG point to stage pixels (for CSS transform-origins etc.). */
     toStage: (x, y) => [(x - origin[0]) * scale, (y - origin[1]) * scale],
+    /** An SVG point in a .layer's own pixels (its box includes the bleed). */
+    toLayer(layer, x, y) {
+      const [bx, by] = bleeds.get(layer) ?? [0, 0];
+      return [(x - origin[0]) * scale + bx * container.clientWidth, (y - origin[1]) * scale + by * container.clientHeight];
+    },
     /** SVG units -> stage pixels. */
     scale: () => scale,
     /** Run fn now and after every refit (e.g. to position HTML over the art). */

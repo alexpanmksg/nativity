@@ -107,7 +107,51 @@ function scheduleBells() {
   bellTimer = setTimeout(scheduleBells, 2600 + Math.random() * 4200);
 }
 
+/**
+ * iOS treats Web Audio as "ambient" sound, which the ring/silent switch mutes.
+ * Ask for media playback instead: Safari 17+ has navigator.audioSession; on
+ * older iOS a looping silent <audio> element switches the session over.
+ */
+let unlock;
+function claimPlayback() {
+  if (navigator.audioSession) {
+    navigator.audioSession.type = 'playback';
+    return;
+  }
+  if (!/iPad|iPhone|iPod/.test(navigator.userAgent) && !(navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform))) return;
+  if (!unlock) {
+    unlock = new Audio(URL.createObjectURL(silentWav()));
+    unlock.loop = true;
+    unlock.setAttribute('playsinline', '');
+  }
+  unlock.play().catch(() => {});
+}
+
+/** A tenth of a second of silence as a WAV blob. */
+function silentWav() {
+  const rate = 8000;
+  const samples = rate / 10;
+  const view = new DataView(new ArrayBuffer(44 + samples));
+  const text = (at, s) => [...s].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
+  text(0, 'RIFF');
+  view.setUint32(4, 36 + samples, true);
+  text(8, 'WAVEfmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true); // PCM
+  view.setUint16(22, 1, true); // mono
+  view.setUint32(24, rate, true);
+  view.setUint32(28, rate, true);
+  view.setUint16(32, 1, true);
+  view.setUint16(34, 8, true); // 8-bit
+  text(36, 'data');
+  view.setUint32(40, samples, true);
+  for (let i = 0; i < samples; i++) view.setUint8(44 + i, 128);
+  return new Blob([view], { type: 'audio/wav' });
+}
+
 async function start() {
+  // All of this must happen inside the tap for iOS to allow it.
+  claimPlayback();
   if (!ctx) build();
   await ctx.resume();
   if (!on) return; // toggled off again while resuming
@@ -125,7 +169,11 @@ function stop() {
   if (!ctx) return;
   master.gain.cancelScheduledValues(ctx.currentTime);
   master.gain.setTargetAtTime(0, ctx.currentTime, 0.25);
-  setTimeout(() => !on && ctx.suspend(), 1200);
+  setTimeout(() => {
+    if (on) return;
+    ctx.suspend();
+    unlock?.pause();
+  }, 1200);
 }
 
 export function initSound(button) {
@@ -144,8 +192,21 @@ export function initSound(button) {
 
   document.addEventListener('visibilitychange', () => {
     if (!ctx || !on) return;
-    if (document.hidden) ctx.suspend();
-    else ctx.resume();
+    if (document.hidden) {
+      ctx.suspend();
+      unlock?.pause();
+    } else {
+      ctx.resume();
+    }
+  });
+
+  // iOS can leave the context "interrupted" (a call, Siri, another app's
+  // audio). The next tap anywhere brings it back.
+  document.addEventListener('pointerdown', () => {
+    if (on && ctx && ctx.state !== 'running') {
+      claimPlayback();
+      ctx.resume();
+    }
   });
 
   document.addEventListener('nativity:candle-lit', () => {

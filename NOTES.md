@@ -60,6 +60,12 @@ Alex asked to use the NKJV instead of WEB. NKJV is copyrighted (Thomas Nelson), 
 - **Landscape composition.** On wide desktop screens figures are fairly small and the narration band sits over a tall dark foreground. Possible fix: crop a little sky on landscape so the core scales up.
 - **Sound.** Not listened to by me (no audio in the test browser); check the volume and the mood.
 
+## Phone fixes (Dec 5)
+
+**Layer edges showing.** On an iPhone, scene 2's layers showed their right and bottom edges as they moved. Each layer is an `<svg>` the size of the stage, and parallax moves the whole box, so its edge slides into view. Now every moving layer reaches past the stage by its maximum travel (parallax + drifting clouds + a small margin). That's `parallaxBleed()` in `src/lib/parallax.js`, applied in `mountLayers`. Only layers that move get it, to keep phone memory down. A test at phone and desktop sizes found no gaps in any scene at 0%, 50% and 100% of its scroll. The only layers that still leave the stage are the ones moved on purpose (scene 1's sun, scene 2's shooting star, scene 6's rising star), and they hold only that object.
+
+**No sound on iPhone.** iOS treats Web Audio as "ambient" sound, which the silent switch mutes. The toggle now asks for media playback (`navigator.audioSession.type = 'playback'` on iOS 17+; a looping silent `<audio>` on older iOS), so sound plays with the switch on silent, like a video would. If iOS interrupts the audio (a call, Siri), the next tap brings it back.
+
 ## Deployment (Dec 5)
 
 GitHub Pages instead of Vercel/Netlify: free, and it uses the GitHub account Alex already has. A GitHub Actions workflow builds and publishes on every push to `main`; the site lives at https://alexpanmksg.github.io/nativity/. The repo is public, which free Pages requires. Trade-off: no per-change preview links, so test on the Wi‑Fi preview (`npm run build; npm run preview`, then `http://<laptop-ip>:4173/nativity/`) before pushing.

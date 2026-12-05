@@ -29,7 +29,8 @@ function candle(s, { reduced }) {
   const position = () => {
     const [x0, y0] = toStage(TAP.x0, TAP.y0);
     const [x1, y1] = toStage(TAP.x1, TAP.y1);
-    const shift = ((gsap.getProperty(sill, 'yPercent') || 0) / 100) * stage.clientHeight;
+    // yPercent is a share of the sill layer's own height, which includes its bleed.
+    const shift = ((gsap.getProperty(sill, 'yPercent') || 0) / 100) * sill.offsetHeight;
     const w = Math.max(64, x1 - x0);
     Object.assign(button.style, {
       left: `${(x0 + x1) / 2 - w / 2}px`,
