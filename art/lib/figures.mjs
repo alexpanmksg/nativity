@@ -27,9 +27,10 @@ function headShapes(cx, cy, { beard = false } = {}) {
   return shapes;
 }
 
-function arm(id, x, y, { rest = 0, staff = false, s = 1 } = {}) {
-  const sleeve = [[-7, -4], [7, -4], [10, 30], [11, 62], [-9, 64], [-8, 30]];
-  const parts = [path(c(sleeve), 'f-ink'), path(c(circle(1, 70, 6.5, 12), { step: 5 }), 'f-ink')];
+const SLEEVE = [[-7, -4], [7, -4], [10, 30], [11, 62], [-9, 64], [-8, 30]];
+
+function arm(id, x, y, { rest = 0, staff = false, s = 1, sleeve = SLEEVE, cls = 'f-ink' } = {}) {
+  const parts = [path(c(sleeve), cls), path(c(circle(1, 70, 6.5, 12), { step: 5 }), 'f-ink')];
   if (staff) {
     const pole = [[-2.4, -88], [2.4, -88], [2.2, 158], [-2.2, 158]];
     parts.unshift(
@@ -61,52 +62,66 @@ export function shepherd(id, { staff = 'back', beard = false } = {}) {
 export const joseph = (id = 'joseph') => shepherd(id, { staff: 'front', beard: true });
 
 /*
- * Mary: a slimmer figure with a blue (--veil) veil, so she reads as the same
- * person in every scene. Poses: standing (~190 tall), kneeling (~140),
- * seated (hips at 0,0; for a stool or the donkey).
+ * Mary: a night-blue gown under a --veil blue mantle, so she reads as the
+ * same person in every scene and stands out from the ink figures and the
+ * donkey. Her hood frames an ink profile (as the shepherds' heads read); the
+ * mantle covers her shoulders and back. Poses: standing (~190 tall),
+ * kneeling (~140), seated (hips at 0,0, feet ~58 below: a stool) and riding
+ * (seated with shorter legs, for the donkey).
  */
 const MARY = {
   standing: {
-    robe: [[-14, -152], [-22, -140], [-25, -100], [-28, -45], [-34, 0], [34, 0], [28, -45], [23, -100], [20, -142], [12, -152], [0, -155]],
-    head: [2, -168],
-    veil: [[-14, -180], [-24, -168], [-30, -140], [-36, -95], [-32, -62], [-20, -80], [-10, -120], [0, -150]],
-    shoulder: -146,
-    arms: [8, -34],
+    gown: [[-6, -158], [6, -158], [16, -148], [22, -120], [24, -100], [28, -45], [34, 0], [-34, 0], [-28, -45], [-25, -100], [-22, -140], [-14, -154]],
+    head: [2, -170],
+    mantle: [[6, -160], [14, -150], [16, -130], [12, -110], [6, -88], [0, -66], [-6, -44], [-34, -38], [-36, -62], [-32, -100], [-27, -132], [-21, -152], [-12, -162]],
+    shoulder: -148,
+    arms: [8, -26],
   },
   kneeling: {
-    robe: [[-30, 0], [-32, -26], [-24, -54], [-20, -88], [-14, -104], [0, -108], [14, -104], [20, -86], [26, -56], [40, -30], [48, 0]],
-    head: [2, -122],
-    veil: [[-14, -134], [-24, -122], [-30, -96], [-34, -60], [-28, -38], [-18, -56], [-8, -90], [0, -104]],
-    shoulder: -100,
-    arms: [14, -48],
+    gown: [[-30, 0], [-32, -26], [-24, -54], [-20, -88], [-14, -106], [-6, -112], [6, -112], [14, -106], [20, -86], [26, -56], [40, -30], [48, 0]],
+    head: [2, -124],
+    mantle: [[6, -114], [13, -104], [14, -88], [10, -68], [4, -48], [-2, -26], [-8, -4], [-36, -2], [-38, -26], [-30, -60], [-24, -92], [-18, -108], [-10, -116]],
+    shoulder: -102,
+    arms: [14, -40],
   },
   seated: {
-    robe: [[-12, -68], [-19, -58], [-22, -20], [-22, 12], [22, 14], [34, 18], [40, 54], [26, 56], [22, 32], [0, 26], [-20, 22]],
-    head: [2, -84],
-    veil: [[-14, -96], [-24, -84], [-30, -56], [-34, -18], [-28, 4], [-18, -14], [-8, -48], [0, -64]],
-    shoulder: -62,
+    gown: [[-6, -74], [6, -74], [14, -66], [16, -44], [14, -24], [18, -8], [34, -6], [40, 0], [40, 52], [47, 57], [26, 58], [24, 12], [0, 12], [-20, 10], [-22, -10], [-20, -40], [-16, -64]],
+    head: [2, -86],
+    mantle: [[6, -76], [12, -68], [12, -52], [7, -36], [2, -20], [-2, -6], [-6, 6], [-22, 12], [-30, 6], [-29, -20], [-24, -46], [-19, -68], [-12, -78]],
+    shoulder: -64,
     arms: [10, -52],
   },
 };
+// Riding the donkey: seated, but the lower legs hang only to its belly.
+MARY.riding = {
+  ...MARY.seated,
+  gown: [[-6, -74], [6, -74], [14, -66], [16, -44], [14, -24], [18, -8], [34, -6], [40, 0], [38, 34], [45, 39], [24, 40], [24, 12], [0, 12], [-20, 10], [-22, -10], [-20, -40], [-16, -64]],
+};
+
+// Head pieces, relative to the head centre. The hood sits behind the face and
+// shows as a rim over the top and back; the brow fold lies over the forehead.
+const HOOD = [[10, -14], [4, -20], [-6, -21], [-15, -15], [-19, -3], [-20, 10], [-17, 20], [-8, 23], [2, 16]];
+const BROW = [[-8, -16], [6, -16], [13, -11], [13, -6], [5, -8], [-8, -6]];
+// A softer sleeve that widens towards the wrist.
+const MARY_SLEEVE = [[-8, -4], [8, -4], [11, 28], [16, 58], [-11, 62], [-9, 28]];
 
 export function mary(id = 'mary', { pose = 'standing' } = {}) {
   const p = MARY[pose];
   const [hx, hy] = p.head;
-  const cap = [
-    ...ellipse(hx - 2, hy - 2, 16, 17, { a0: Math.PI * 0.9, a1: Math.PI * 2.1, n: 14 }),
-    [hx + 11, hy + 6], [hx + 7, hy + 10], [hx - 6, hy + 16], [hx - 18, hy + 18], [hx - 19, hy + 3],
-  ];
+  const at = (pts) => pts.map(([x, y]) => [hx + x, hy + y]);
+  const sleeve = { s: 0.9, sleeve: MARY_SLEEVE, cls: 'f-night' };
   return g(
     { id },
-    arm(`${id}-arm-back`, -11, p.shoulder, { rest: p.arms[0], s: 0.86 }),
-    path(c(p.veil), 'f-veil'),
-    path(c(p.robe), 'f-ink'),
-    piece(`${id}-head`, '45% 90%', [
+    arm(`${id}-arm-back`, -10, p.shoulder, { rest: p.arms[0], ...sleeve }),
+    path(c(p.gown), 'f-night'),
+    path(c(p.mantle), 'f-veil'),
+    piece(`${id}-head`, '42% 86%', [
+      path(c(at(HOOD), { step: 6 }), 'f-veil'),
       path(c(circle(hx + 3, hy, 12.5, 16)), 'f-ink'),
       path(c([[hx + 14, hy - 2], [hx + 18, hy + 3], [hx + 14, hy + 6]], { step: 4 }), 'f-ink'),
-      path(c(cap), 'f-veil'),
+      path(c(at(BROW), { step: 5 }), 'f-veil'),
     ]),
-    arm(`${id}-arm-front`, 11, p.shoulder, { rest: p.arms[1], s: 0.86 }),
+    arm(`${id}-arm-front`, 10, p.shoulder, { rest: p.arms[1], ...sleeve }),
   );
 }
 

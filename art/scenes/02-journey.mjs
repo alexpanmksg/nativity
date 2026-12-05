@@ -59,7 +59,7 @@ export function build() {
       piece('travellers', '50% 100%', place(0, ROAD_Y, {}, [
         place(-60, 0, { s: 1.18 }, [
           donkey('donkey', { walking: true }),
-          place(-4, -70, {}, piece('mary-ride', '50% 100%', mary('mary', { pose: 'seated' }), { loop: 'walk-bob', delay: -0.2 })),
+          place(-4, -70, {}, piece('mary-ride', '50% 100%', mary('mary', { pose: 'riding' }), { loop: 'walk-bob', delay: -0.2 })),
         ]),
         place(78, 0, { s: 0.9 }, piece('joseph-walk', '50% 100%', joseph('joseph'), { loop: 'walk-bob' })),
       ]))),

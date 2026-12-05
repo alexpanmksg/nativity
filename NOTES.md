@@ -66,6 +66,13 @@ Alex asked to use the NKJV instead of WEB. NKJV is copyrighted (Thomas Nelson), 
 
 **No sound on iPhone.** iOS treats Web Audio as "ambient" sound, which the silent switch mutes. The toggle now asks for media playback (`navigator.audioSession.type = 'playback'` on iOS 17+; a looping silent `<audio>` on older iOS), so sound plays with the switch on silent, like a video would. If iOS interrupts the audio (a call, Siri), the next tap brings it back.
 
+**Mary redrawn.** On the phone she looked like a pale ghost: her veil covered her whole face, the back of the veil was a thin strip hanging past her hips, her seated gown had no chest (a bug in the outline), and her ink gown disappeared against the ink donkey. Now:
+- She wears a night-blue gown (`--night`) under a `--veil` blue mantle that covers her shoulders and back.
+- The hood frames an ink profile, with a fold over the brow.
+- Her sleeves widen at the wrist.
+- A new `riding` pose (seated, with legs only down to the donkey's belly) is used in scene 2.
+The piece names and the neck pivot are unchanged, so the head turn (scene 1) and bow (scene 4) still work. She is the one figure who isn't pure ink: a little colour so she stands out in every scene.
+
 ## Deployment (Dec 5)
 
 GitHub Pages instead of Vercel/Netlify: free, and it uses the GitHub account Alex already has. A GitHub Actions workflow builds and publishes on every push to `main`; the site lives at https://alexpanmksg.github.io/nativity/. The repo is public, which free Pages requires. Trade-off: no per-change preview links, so test on the Wi‑Fi preview (`npm run build; npm run preview`, then `http://<laptop-ip>:4173/nativity/`) before pushing.
