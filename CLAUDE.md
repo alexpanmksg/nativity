@@ -10,13 +10,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev          # Vite dev server (http://localhost:5173)
 npm run dev:phone    # same, exposed on the LAN for testing on a real phone
 npm run build        # production build to dist/
-npm run preview      # serve dist/ (also on the LAN)
+npm run preview      # serve dist/ at http://localhost:4173/nativity/ (also on the LAN)
 npm run art          # regenerate every scenes-svg/*.svg from art/scenes/*.mjs
 npm run art -- 05    # regenerate only scenes whose filename contains "05"
 npm run art:watch    # regenerate on change; Vite hot-reloads the page
 ```
 
 There is no test suite or linter; verify in the browser at phone (375×812) and desktop sizes. Add `?reduced-motion` to the URL to check the calm version.
+
+**Deploy:** every push to `main` builds and publishes to GitHub Pages (`.github/workflows/deploy.yml`) at https://alexpanmksg.github.io/nativity/. Builds use `base: '/nativity/'` (`vite.config.js`), so reference public files with root paths (`/textures/...`) in HTML and CSS and let Vite rebase them; in JS use `import.meta.env.BASE_URL`.
 
 ## Architecture
 

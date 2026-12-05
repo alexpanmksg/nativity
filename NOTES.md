@@ -59,4 +59,7 @@ Alex asked to use the NKJV instead of WEB. NKJV is copyrighted (Thomas Nelson), 
 - **Real phones.** Not yet tested on iOS Safari or a mid-range Android. Watch the grass/straw layers (many swaying tufts) and the scene 5 rays.
 - **Landscape composition.** On wide desktop screens figures are fairly small and the narration band sits over a tall dark foreground. Possible fix: crop a little sky on landscape so the core scales up.
 - **Sound.** Not listened to by me (no audio in the test browser); check the volume and the mood.
-- **Deployment.** Not deployed: needs Alex's go-ahead and a Vercel/Netlify account.
+
+## Deployment (Dec 5)
+
+GitHub Pages instead of Vercel/Netlify: free, and it uses the GitHub account Alex already has. A GitHub Actions workflow builds and publishes on every push to `main`; the site lives at https://alexpanmksg.github.io/nativity/. The repo is public, which free Pages requires. Trade-off: no per-change preview links, so test on the Wi‑Fi preview (`npm run build; npm run preview`, then `http://<laptop-ip>:4173/nativity/`) before pushing.
