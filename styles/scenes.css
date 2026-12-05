@@ -143,9 +143,8 @@ html:not(.is-scrolling) .walk-bob {
 .amb-pulse { animation: pulse 5s ease-in-out infinite; }
 
 /* ---------- Reduced motion: no ambient loops at all ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .layer__amb,
-  .layer__art * {
-    animation: none !important;
-  }
+/* html.reduce-motion is set by main.js from the media query or ?reduced-motion */
+html.reduce-motion .layer__amb,
+html.reduce-motion .layer__art * {
+  animation: none !important;
 }

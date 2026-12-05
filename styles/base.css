@@ -94,6 +94,10 @@ body {
 .scene {
   position: relative;
   height: var(--scene-length, 300svh);
+  /* Skip rendering scenes far off screen: with ~12 composited layers per
+     scene, this keeps phones from carrying all seven at once. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto var(--scene-length, 300svh);
 }
 
 .scene__stage {
@@ -196,6 +200,123 @@ body {
   opacity: 0.7;
 }
 
+/* ---------- Closing: greeting and candle ---------- */
+.greeting {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 24svh;
+  padding: 0 var(--space-3);
+  text-align: center;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.greeting__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(2.8rem, 12vw, 5.5rem);
+  line-height: 1;
+  color: var(--gold);
+  text-shadow: 0 0 0.4em rgb(242 193 78 / 0.35);
+}
+
+.greeting__sub {
+  margin: var(--space-1) 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.2rem, 4.6vw, 1.8rem);
+  color: var(--cream);
+}
+
+.candle-button {
+  position: absolute;
+  z-index: 2;
+  min-width: 64px;
+  min-height: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: 40px;
+  background: transparent;
+  color: var(--cream);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.candle-button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.candle-button.is-lit {
+  cursor: default;
+}
+
+.candle-button__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  translate: -50% -0.5rem;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.5em 1em;
+  border-radius: 999px;
+  background: rgb(12 16 41 / 0.6);
+  animation: hint-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes hint-glow {
+  0%, 100% { opacity: 0.65; }
+  50% { opacity: 1; }
+}
+
+/* ---------- Sound toggle ---------- */
+.sound-toggle {
+  position: fixed;
+  z-index: 110;
+  top: calc(var(--space-2) + env(safe-area-inset-top));
+  right: calc(var(--space-2) + env(safe-area-inset-right));
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgb(246 236 217 / 0.35);
+  border-radius: 50%;
+  background: rgb(12 16 41 / 0.55);
+  color: var(--cream);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sound-toggle:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.sound-toggle__icon {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sound-toggle__speaker {
+  fill: currentColor;
+}
+
+.sound-toggle[aria-pressed="false"] .sound-toggle__waves,
+.sound-toggle[aria-pressed="true"] .sound-toggle__mute {
+  display: none;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   padding: var(--space-4) var(--space-3) calc(var(--space-4) + env(safe-area-inset-bottom));
@@ -216,8 +337,7 @@ body {
   font-size: 0.75rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .scroll-hint__chevron {
-    animation: none;
-  }
+html.reduce-motion .scroll-hint__chevron,
+html.reduce-motion .candle-button__hint {
+  animation: none;
 }

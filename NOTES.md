@@ -30,9 +30,33 @@ Creative and technical choices made along the way, per PLAN.md ("pick the simple
 
 **Intro and footer**: a simple title card ("The Nativity — A story told in paper and light") and a basic footer with the credit were added now so the page scrolls naturally. Both are placeholders until phase 3.
 
-## Open items to check later
+## Scripture: NKJV (Dec 5)
 
-- **Scripture wording (phase 4).** `content/scenes.json` holds all 7 lines. Luke 2:4 in the plan was paraphrased, so it now uses the WEB wording with an ellipsis ("Joseph also went up from Galilee… to David's city, which is called Bethlehem."). Luke 2:7 for scene 4 includes WEB's comma ("bands of cloth, and laid him"). Verify every line against the WEB text.
-- **Landscape composition.** On wide desktop screens the figures are fairly small and the dark foreground strip is tall. Revisit after more scenes exist (e.g. a larger core scale on landscape).
-- **Performance on a real mid-range Android.** Only checked on desktop Chrome so far. Watch the grass layer (many swaying tufts) and the glow rays rotation, the two in-SVG loops with the largest repaint areas.
-- The scene SVG is ~143 KB raw / ~46 KB gzipped (inlined in the scene's JS chunk). Fine for now; trim star/tuft counts if the 7 scenes push the total too high.
+Alex asked to use the NKJV instead of WEB. NKJV is copyrighted (Thomas Nelson), which allows quoting a limited number of verses without written permission as long as its notice appears. The notice lives in `content/scenes.json` (`copyright`) and is rendered into the footer. All seven lines were checked word for word against the NKJV on Bible Gateway on Dec 5. Partial verses use an ellipsis: Luke 2:4 (scene 2), Luke 2:7 (scenes 3 and 4, two halves of the same verse) and Luke 2:10 (starts at "I bring you"). Luke 2:14 keeps NKJV's capital "And".
+
+## Phases 2–4 (Dec 5)
+
+**Shared structure.** `src/lib/scene.js` (`defineScene`) holds the lifecycle every scene shares: mount, scrub timeline, parallax, narration fade, reduced-motion branch, cleanup. `art/lib/scenery.mjs` holds the shared scenery (stars, clouds, hills, towns, grass, glow, rays, trees, palms). Scene 5 was refactored onto both.
+
+**Cast.** Mary got her own lighter blue (`--veil` #6a7fc4) after her dusk-coloured veil vanished against dusk hills. She now reads as the same person in scenes 1–4. Joseph is the shepherd figure with a beard. `--wood` #3a2c22 was added for timber.
+
+**Per-scene choices**
+- *1 Annunciation*: we look in through Mary's arched window (the plan's front "window frame"). On desktop the frame becomes a paper-theatre proscenium. Gabriel fades in when the scene is 30% up the screen; Mary lifts her head from her scroll, turns and raises a hand; the sun sinks and stars appear.
+- *2 Journey*: the camera pans (horizontal parallax) while the travellers cross. A shooting star is the triggered moment. Legs and riders bob only while the visitor scrolls (`html.is-scrolling`), so nobody walks on the spot.
+- *3 Inn*: the door slides shut rather than swinging (no stretching). The couple "turn" with an instant paper flip, then walk toward the glowing stable. The innkeeper shaking his head is the triggered moment.
+- *4 Birth*: the star rises into the stable window; Mary, Joseph and the donkey bow their heads; warm light swells from the manger when the scene arrives.
+- *6 Magi*: the star rises and brightens while the caravan crosses the dunes; the star's light flares when the scene arrives. The three kings wear sand, dusk and cream cloaks.
+- *7 Closing*: windows across Bethlehem light up in three waves as you scroll. The candle is a real `<button>` (at least 64×64 px) kept over the art as it moves. Lighting it shows "Merry Christmas — May His peace fill your home" (greeting subtitle is my wording; change freely) and rings a little bell arpeggio if sound is on.
+
+**Sound.** Synthesized in the browser with Web Audio: a soft four-chord pad, occasional bell notes with an echo, and a chime when the candle is lit. There are no audio files, so there is nothing to license, credit or download. Off by default, it starts only from the toggle and pauses when the tab is hidden. The footer says so.
+
+**Reduced motion.** It follows the OS setting, and can also be forced with `?reduced-motion` in the URL for testing on a phone. No loops, no scrubbing: each scene shows its finished state, and narration fades in.
+
+**Performance.** About 380 KB gzipped for the whole page (all seven scenes plus fonts), against a 3 MB budget. Scenes 2–7 lazy-load two screens ahead. Off-screen scenes use `content-visibility: auto`, so phones don't render all ~90 layers at once. In the desktop preview pane, a 20-second full-page scroll held the pane's 30 fps cap with 6 slow frames.
+
+## Open items
+
+- **Real phones.** Not yet tested on iOS Safari or a mid-range Android. Watch the grass/straw layers (many swaying tufts) and the scene 5 rays.
+- **Landscape composition.** On wide desktop screens figures are fairly small and the narration band sits over a tall dark foreground. Possible fix: crop a little sky on landscape so the core scales up.
+- **Sound.** Not listened to by me (no audio in the test browser); check the volume and the mood.
+- **Deployment.** Not deployed: needs Alex's go-ahead and a Vercel/Netlify account.

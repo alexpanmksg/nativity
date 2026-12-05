@@ -8,8 +8,12 @@
  *     reduced(s) { ... },             // reduced motion: set final states (optional)
  *   });
  *
+ * motion/reduced may return a cleanup function (e.g. to remove listeners).
+ *
  * `s` gives: section, stage, layer(id), part(id), parts(prefix), toStage(x, y),
- * tl (scrubbed, duration 1, motion only), and helpers turn() and once().
+ * px(units), onResize(fn), tl (scrubbed, duration 1, motion only), and
+ * helpers turn() and once(). Use function values (y: () => px(40)) with px so
+ * tweens follow resizes (ScrollTrigger refreshes invalidate them).
  * Everything created inside motion/reduced is reverted by destroy().
  */
 import { gsap } from 'gsap';
@@ -55,6 +59,8 @@ export function defineScene(svg, { parallax, motion, reduced: reducedSetup } = {
       parts: art.parts,
       toStage: art.toStage,
       onResize: art.onResize,
+      /** SVG units -> stage pixels, for tweening whole .layer elements. */
+      px: (units) => units * art.scale(),
       turn,
       once: (timeline, start) => once(section, timeline, start),
     };
@@ -66,19 +72,19 @@ export function defineScene(svg, { parallax, motion, reduced: reducedSetup } = {
           duration: 0.8,
           scrollTrigger: { trigger: section, start: 'top 60%', toggleActions: 'play none none reverse' },
         });
-        reducedSetup?.(s);
-        return;
+        return reducedSetup?.(s);
       }
 
       s.tl = gsap.timeline({
         defaults: { ease: 'none' },
-        scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: 0.6 },
+        scrollTrigger: { trigger: section, start: 'top top', end: 'bottom bottom', scrub: 0.6, invalidateOnRefresh: true },
       });
       addParallax(s.tl, section, parallax);
       s.tl.fromTo(narration, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.08, ease: 'power1.out' }, 0.03);
-      motion?.(s);
+      const cleanup = motion?.(s);
       // Keep the timeline exactly 1 long so positions read as progress.
       s.tl.set({}, {}, 1);
+      return cleanup;
     }, section);
   }
 

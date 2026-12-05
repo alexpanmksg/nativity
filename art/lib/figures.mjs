@@ -42,7 +42,7 @@ function arm(id, x, y, { rest = 0, staff = false, s = 1 } = {}) {
 
 /**
  * Standing shepherd, about 215 units tall. Joseph is a shepherd with a beard.
- * staff: 'front' | 'back' | null â€” which hand holds the crook.
+ * staff: 'front' | 'back' | null — which hand holds the crook.
  */
 export function shepherd(id, { staff = 'back', beard = false } = {}) {
   const robe = [
